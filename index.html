@@ -364,7 +364,7 @@
     .topic-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
     .form-status{display:block;margin-top:10px}
     .privacy-note{margin:12px 0 0;line-height:1.6;opacity:.85}
-    .chat-note{padding:9px 16px;border-top:1px solid var(--line);line-height:1.5;opacity:.85}
+    .chat-note{line-height:1.5;opacity:.85}
     .chat-panel{
       position:fixed;right:22px;bottom:86px;z-index:60;width:min(390px,calc(100vw - 32px));
       border:1px solid var(--ink);background:var(--panel);display:none;box-shadow:0 18px 60px rgba(0,0,0,.12)
@@ -825,9 +825,9 @@
       <button class="chat-close" id="chatClose" aria-label="Close assistant">×</button>
     </div>
     <div class="chat-log" id="chatLog">
+      <div class="chat-note tiny mono">Privacy: your messages may be stored for AI research, especially odd-looking ones. Unsent messages enjoy full confidentiality. Choose wisely.</div>
       <div class="bubble bot">Welcome. Please submit a question for AI-assisted AI interpretation.</div>
     </div>
-    <div class="chat-note tiny mono">Privacy: your messages may be stored for AI research, especially odd-looking ones. Unsent messages enjoy full confidentiality. Choose wisely.</div>
     <form class="chat-input" id="chatForm">
       <input id="chatInput" autocomplete="off" placeholder="Ask about AI readiness…" required>
       <button type="submit">→</button>
@@ -1010,8 +1010,8 @@
     close.addEventListener("click",()=>panel.classList.remove("open"));
 
     /*
-      Chat: the first three visitor messages go to the AIAIAIAI chat Worker (escalation levels 1-3).
-      From the fourth message on, the level-3 reply is reused locally with a closing line, so there are
+      Chat: the first four visitor messages go to the AIAIAIAI chat Worker (escalation levels 1-4).
+      From the fifth message on, the level-4 reply is reused locally with a closing line, so there are
       no further AI calls. If the Worker is unavailable, the scripted localSlurpReply is used instead.
     */
     const chatMessages=[];
@@ -1039,8 +1039,8 @@
       chatInput.value="";
       chatMessages.push(text);
 
-      if(chatMessages.length>3){
-        const line=closingLines[(chatMessages.length-4)%closingLines.length];
+      if(chatMessages.length>4){
+        const line=closingLines[(chatMessages.length-5)%closingLines.length];
         addBubble("bot",(level3Reply?level3Reply+" ":"")+line);
         return;
       }
@@ -1052,14 +1052,14 @@
         const res=await fetch(CHAT_URL,{
           method:"POST",
           headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({messages:chatMessages.slice(0,3)})
+          body:JSON.stringify({messages:chatMessages.slice(0,4)})
         });
         const out=await res.json();
         if(res.ok&&out.ok&&out.reply)reply=out.reply;
       }catch(err){}
       if(!reply)reply=localSlurpReply(text);
       wait.textContent=reply;
-      if(chatMessages.length===3)level3Reply=reply;
+      if(chatMessages.length===4)level3Reply=reply;
       chatLog.scrollTop=chatLog.scrollHeight;
       chatBusy=false;
     });
