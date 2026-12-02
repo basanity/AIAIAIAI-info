@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIAIAIAI — Applied Initiative for Artificial Intelligence</title>
-  <meta name="description" content="Applied Initiative for Artificial Intelligence Applications & Implementations in Analytics & Integration. Automation • Innovation • Academia • Institutions.">
+  <meta name="description" content="Applied Initiative for Artificial Intelligence Applications & Implementations in Analytics & Innovations. Automation • Innovation • Academia • Institutions.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="theme-color" content="#f5f4ef">
   <style>
@@ -343,13 +343,28 @@
       text-transform:uppercase
     }
     .footer-rule strong{color:#b8bab1;font-weight:600}
+    .footer-rule a{color:#b8bab1;text-decoration:underline;text-underline-offset:3px;transition:color .15s ease}
+    .footer-rule a:hover{color:#f0efe9}
 
     /* Floating chat */
     .chat-launch{
       position:fixed;right:22px;bottom:22px;z-index:60;
-      width:52px;height:52px;border:1px solid var(--ink);border-radius:50%;
-      background:var(--bg);cursor:pointer;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.08)
+      height:52px;padding:0 22px 0 18px;border:1px solid var(--ink);border-radius:26px;
+      background:var(--ink);color:#fff;cursor:pointer;font-weight:800;font-size:14px;letter-spacing:.02em;
+      display:flex;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);
+      animation:chatpulse 2.6s ease-out 1.5s 3
     }
+    .chat-launch .dot{width:9px;height:9px;border-radius:50%;background:#7cf29a}
+    @keyframes chatpulse{
+      0%{box-shadow:0 0 0 0 rgba(0,0,0,.35),0 8px 28px rgba(0,0,0,.18)}
+      70%{box-shadow:0 0 0 16px rgba(0,0,0,0),0 8px 28px rgba(0,0,0,.18)}
+      100%{box-shadow:0 0 0 0 rgba(0,0,0,0),0 8px 28px rgba(0,0,0,.18)}
+    }
+    @media (prefers-reduced-motion:reduce){.chat-launch{animation:none}}
+    .topic-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .form-status{display:block;margin-top:10px}
+    .privacy-note{margin:12px 0 0;line-height:1.6;opacity:.85}
+    .chat-note{padding:9px 16px;border-top:1px solid var(--line);line-height:1.5;opacity:.85}
     .chat-panel{
       position:fixed;right:22px;bottom:86px;z-index:60;width:min(390px,calc(100vw - 32px));
       border:1px solid var(--ink);background:var(--panel);display:none;box-shadow:0 18px 60px rgba(0,0,0,.12)
@@ -429,13 +444,13 @@
       <div class="hero-grid">
         <div>
           <div class="descriptor">
-            Applied Initiative for Artificial Intelligence Applications &amp; Implementations in Analytics &amp; Integration
+            Applied Initiative for Artificial Intelligence Applications &amp; Implementations in Analytics &amp; Innovations
           </div>
           <div class="pillrow">
-            <span class="pill">Automation</span>
-            <span class="pill">Innovation</span>
-            <span class="pill">Academia</span>
-            <span class="pill">Institutions</span>
+            <span class="pill">Alignment</span>
+            <span class="pill">Intelligence</span>
+            <span class="pill">Acceleration</span>
+            <span class="pill">Integration</span>
           </div>
         </div>
         <div class="mission">
@@ -696,15 +711,20 @@
 
           <form class="message-box" id="messageForm">
             <label class="meta" for="messageEmail">Email</label>
-            <input id="messageEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <input id="messageEmail" name="email" type="email" maxlength="200" placeholder="you@example.com" autocomplete="email" required>
 
             <label class="meta" for="messageText">Message</label>
-            <textarea id="messageText" placeholder="What would you like AIAIAIAI to consider?" required></textarea>
+            <textarea id="messageText" name="message" maxlength="5000" placeholder="What would you like AIAIAIAI to consider?" required></textarea>
+
+            <div class="topic-field" aria-hidden="true"><input type="text" name="topic" tabindex="-1" autocomplete="off" placeholder="Topic"></div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGJYCX6gfIQzzKaA" data-appearance="interaction-only"></div>
 
             <div class="actions">
-              <span class="tiny mono">Response will be sent to the email provided • collaboration welcome</span>
+              <span class="tiny mono">A response may or may not follow • collaboration welcome</span>
               <button class="btn" type="submit">Submit to AI</button>
             </div>
+            <span class="tiny mono form-status" id="messageStatus" role="status"></span>
+            <p class="tiny mono privacy-note">Privacy: your message may be read, enjoyed, and used to improve the AI's style. Abstention eliminates all privacy concerns.</p>
           </form>
         </div>
       </div>
@@ -757,7 +777,7 @@
         <div>
           <div class="footer-mark" aria-label="AIAIAIAI"><span class="fai1">AI</span><span class="fai2">AI</span><span class="fai3">AI</span><span class="fai4">AI</span></div>
           <div class="footer-name">
-            Applied Initiative for Artificial Intelligence Applications &amp; Implementations in Analytics &amp; Integration
+            Applied Initiative for Artificial Intelligence Applications &amp; Implementations in Analytics &amp; Innovations
           </div>
           <div class="footer-scope">
             <div>Automation • Innovation • Academia • Institutions</div>
@@ -791,13 +811,13 @@
       </div>
 
       <div class="footer-rule">
-        <span>© 2026 Bureau of Applied Sanity • Formulated under universal self-referential research licenses.</span>
+        <span>© 2026 <a href="https://basanity.com">Bureau of Applied Sanity</a> • Formulated under universal self-referential research licenses.</span>
         <strong>ALL SYSTEMS NOMINAL</strong>
       </div>
     </div>
   </footer>
 
-  <button class="chat-launch" id="chatLaunch" aria-label="Open AIAIAIAI assistant">AI</button>
+  <button class="chat-launch" id="chatLaunch" aria-label="Open AIAIAIAI assistant"><span class="dot" aria-hidden="true"></span>Ask the AI</button>
 
   <div class="chat-panel" id="chatPanel" aria-label="AIAIAIAI assistant">
     <div class="chat-head">
@@ -807,6 +827,7 @@
     <div class="chat-log" id="chatLog">
       <div class="bubble bot">Welcome. Please submit a question for AI-assisted AI interpretation.</div>
     </div>
+    <div class="chat-note tiny mono">Privacy: your messages may be stored for AI research, especially odd-looking ones. Unsent messages enjoy full confidentiality. Choose wisely.</div>
     <form class="chat-input" id="chatForm">
       <input id="chatInput" autocomplete="off" placeholder="Ask about AI readiness…" required>
       <button type="submit">→</button>
@@ -935,32 +956,47 @@
       return "AI-native AI enablement has now activated the recursive AI-intelligence orchestration substrate, dynamically operationalizing AI-ready AI transformation vectors across AI-mediated AI governance, AI-aligned AI integration, AI-synthesized AI readiness and AI-supervised AI enablement layers so that next-generation AI can continuously AI-optimize the AI transformation of AI-transformed AI workflows through self-referential AI value-realization intelligence intelligence.";
     }
 
+    const CONTACT_URL="https://basanity-contact.basanity.workers.dev";
+    const CHAT_URL="https://aiaiaiai-chat.basanity.workers.dev";
+
     const messageForm=document.getElementById("messageForm");
+    const messageStatus=document.getElementById("messageStatus");
     messageForm.addEventListener("submit",e=>{
       e.preventDefault();
       const email=document.getElementById("messageEmail");
       const input=document.getElementById("messageText");
-
-      /*
-        Front-end prototype only.
-        Production behavior:
-        - submit email + message to the server-side AIAIAIAI response endpoint;
-        - generate the response there;
-        - send the response to the submitted email;
-        - do not render the generated response in this form.
-      */
       const button=messageForm.querySelector('button[type="submit"]');
       const original=button.textContent;
-      button.textContent="SUBMITTED";
+      const tokenField=messageForm.querySelector('[name="cf-turnstile-response"]');
+      messageStatus.textContent="";
+      button.textContent="SENDING…";
       button.disabled=true;
 
-      email.value="";
-      input.value="";
-
-      window.setTimeout(()=>{
-        button.textContent=original;
-        button.disabled=false;
-      },1800);
+      fetch(CONTACT_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          email:email.value,
+          message:input.value,
+          topic:(messageForm.querySelector('[name="topic"]')||{}).value||"",
+          "cf-turnstile-response":tokenField?tokenField.value:""
+        })
+      })
+        .then(res=>res.json().then(out=>res.ok&&out.ok,()=>false))
+        .then(ok=>{
+          if(!ok)throw new Error("send failed");
+          messageStatus.textContent="Your message has been received. A response may or may not follow.";
+          email.value="";
+          input.value="";
+        })
+        .catch(()=>{
+          messageStatus.textContent="Something went wrong. Please try again later.";
+        })
+        .finally(()=>{
+          button.textContent=original;
+          button.disabled=false;
+          if(window.turnstile)window.turnstile.reset();
+        });
     });
 
     const launch=document.getElementById("chatLaunch");
@@ -973,18 +1009,62 @@
     launch.addEventListener("click",()=>panel.classList.toggle("open"));
     close.addEventListener("click",()=>panel.classList.remove("open"));
 
-    chatForm.addEventListener("submit",e=>{
-      e.preventDefault();
-      const text=chatInput.value.trim();
-      if(!text)return;
-      const me=document.createElement("div");
-      me.className="bubble me"; me.textContent=text; chatLog.appendChild(me);
-      const bot=document.createElement("div");
-      bot.className="bubble bot"; bot.textContent=localSlurpReply(text); chatLog.appendChild(bot);
-      chatInput.value="";
+    /*
+      Chat: the first three visitor messages go to the AIAIAIAI chat Worker (escalation levels 1-3).
+      From the fourth message on, the level-3 reply is reused locally with a closing line, so there are
+      no further AI calls. If the Worker is unavailable, the scripted localSlurpReply is used instead.
+    */
+    const chatMessages=[];
+    let level3Reply="";
+    let chatBusy=false;
+    const closingLines=[
+      "Your question has been added to the roadmap for the roadmap.",
+      "This remains an active area of research.",
+      "We forwarded this to an AI that determines where AI should be used. It forwarded it back.",
+      "Please complete the AIAIAIAI Satisfaction Survey Survey at your earliest readiness."
+    ];
+    function addBubble(kind,text){
+      const b=document.createElement("div");
+      b.className="bubble "+kind; b.textContent=text; chatLog.appendChild(b);
       chatLog.scrollTop=chatLog.scrollHeight;
+      return b;
+    }
+
+    chatForm.addEventListener("submit",async e=>{
+      e.preventDefault();
+      if(chatBusy)return;
+      const text=chatInput.value.trim().slice(0,280);
+      if(!text)return;
+      addBubble("me",text);
+      chatInput.value="";
+      chatMessages.push(text);
+
+      if(chatMessages.length>3){
+        const line=closingLines[(chatMessages.length-4)%closingLines.length];
+        addBubble("bot",(level3Reply?level3Reply+" ":"")+line);
+        return;
+      }
+
+      chatBusy=true;
+      const wait=addBubble("bot","…");
+      let reply="";
+      try{
+        const res=await fetch(CHAT_URL,{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({messages:chatMessages.slice(0,3)})
+        });
+        const out=await res.json();
+        if(res.ok&&out.ok&&out.reply)reply=out.reply;
+      }catch(err){}
+      if(!reply)reply=localSlurpReply(text);
+      wait.textContent=reply;
+      if(chatMessages.length===3)level3Reply=reply;
+      chatLog.scrollTop=chatLog.scrollHeight;
+      chatBusy=false;
     });
   </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b9584815648d4772b67710d5969f90ed"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
